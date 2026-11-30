@@ -5,7 +5,9 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
 import { colors } from '@/shared/theme/colors';
+import { LanguagePill } from '@/shared/ui';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -26,6 +28,7 @@ function tabIcon(name: IconName) {
  * (src/core/config/features.ts) is switched on.
  */
 export default function TabsLayout() {
+  const { t } = useI18n();
   return (
     <Tabs
       screenOptions={{
@@ -37,17 +40,22 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '700' },
       }}
     >
-      <Tabs.Screen name="feed" options={{ title: 'Feed', tabBarIcon: tabIcon('people') }} />
-      <Tabs.Screen name="khet" options={{ title: 'Khet', tabBarIcon: tabIcon('leaf') }} />
+      <Tabs.Screen name="feed" options={{ title: t('tab.feed'), tabBarIcon: tabIcon('people') }} />
+      <Tabs.Screen name="khet" options={{ title: t('tab.khet'), tabBarIcon: tabIcon('leaf') }} />
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Fasal Calendar',
-          tabBarLabel: 'Fasal',
+          title: t('title.fasal'),
+          tabBarLabel: t('tab.fasal'),
           tabBarIcon: tabIcon('calendar'),
+          // Quick language switch right where people read crop info.
+          headerRight: LanguagePill,
         }}
       />
-      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: tabIcon('person') }} />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: t('tab.profile'), tabBarIcon: tabIcon('person') }}
+      />
     </Tabs>
   );
 }

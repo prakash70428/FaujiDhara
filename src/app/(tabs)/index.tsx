@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { SectionList, Text, View } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
 import { SeasonGuide } from '@/features/crops/components/SeasonGuide';
 import { StateListItem } from '@/features/crops/components/StateListItem';
 import { useStateDirectory } from '@/features/crops/hooks/useStateDirectory';
@@ -10,6 +11,7 @@ import { EmptyState, Input } from '@/shared/ui';
 
 /** Fasal tab: season guide on top, then all 28 states and 8 UTs A→Z with search. */
 export default function FasalScreen() {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
   const sections = useStateDirectory(query);
 
@@ -26,11 +28,11 @@ export default function FasalScreen() {
         <View className="mb-2 gap-4">
           <SeasonGuide />
           <Input
-            placeholder="Rajya ya ilaka dhoondhein (jaise: Punjab, South)"
+            placeholder={t('fasal.searchPlaceholder')}
             value={query}
             onChangeText={setQuery}
             autoCorrect={false}
-            accessibilityLabel="Rajya dhoondhein"
+            accessibilityLabel={t('fasal.searchLabel')}
           />
         </View>
       }
@@ -48,7 +50,7 @@ export default function FasalScreen() {
         />
       )}
       ListEmptyComponent={
-        <EmptyState icon="search" title="Koi rajya nahi mila" message="Doosra naam try karein." />
+        <EmptyState icon="search" title={t('fasal.emptyTitle')} message={t('fasal.emptyMessage')} />
       }
     />
   );

@@ -12,6 +12,13 @@ production build; only `version` in `app.json` is changed by hand.
 
 ## [Unreleased]
 
+### Added
+
+- Three app languages: Hinglish (default), English and Hindi (Devanagari). Switch from the
+  `Hing | EN | हिं` pill on the Crop Calendar or the language card in Profile; the choice is
+  saved on the phone. Tabs, Crop Calendar, all 36 states/UTs (name, region, tagline),
+  coming-soon screens and Profile are translated. State search works in every language
+
 ### Changed
 
 - Bottom tab bar is back with all four tabs: Feed, Khet, Fasal, Profile. The app opens on

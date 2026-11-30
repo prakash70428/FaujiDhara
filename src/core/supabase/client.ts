@@ -3,7 +3,7 @@ import { AppState, Platform } from 'react-native';
 
 import { AppError } from '../errors';
 
-import { sessionStorage } from './sessionStorage';
+import { appStorage } from '../storage';
 
 /**
  * The one Supabase client for the whole app.
@@ -27,7 +27,7 @@ export function getSupabase(): SupabaseClient {
   if (!client) {
     client = createClient(url, publishableKey, {
       auth: {
-        storage: sessionStorage,
+        storage: appStorage,
         autoRefreshToken: true,
         persistSession: true,
         // Phone OTP has no redirect URL to read a session from.

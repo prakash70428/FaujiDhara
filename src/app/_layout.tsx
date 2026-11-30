@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 
 import { FEATURES } from '@/core/config/features';
 import { getUserMessage } from '@/core/errors';
+import { I18nProvider } from '@/core/i18n';
 import { AuthStatusScreen } from '@/features/auth/components/AuthShell';
 import { AuthProvider, useAuth } from '@/features/auth/hooks/AuthProvider';
 import { colors } from '@/shared/theme/colors';
@@ -23,10 +24,12 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <StatusBar style="light" />
-      <RootNavigator />
-    </AuthProvider>
+    <I18nProvider>
+      <AuthProvider>
+        <StatusBar style="light" />
+        <RootNavigator />
+      </AuthProvider>
+    </I18nProvider>
   );
 }
 

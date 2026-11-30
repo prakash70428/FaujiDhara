@@ -14,8 +14,8 @@ type ComingSoonProps = {
   message: string;
   /** What the finished feature will do, one line each. */
   features: string[];
-  /** Small label like "Agle update mein". */
-  badge?: string;
+  /** Small label above the title, e.g. t('soon.badge'). */
+  badge: string;
   action?: { title: string; onPress: () => void };
 };
 
@@ -23,14 +23,7 @@ type ComingSoonProps = {
  * Placeholder for a tab whose feature is not released yet. It explains what is coming,
  * so the tab feels intentional (and passes store review) instead of empty.
  */
-export function ComingSoon({
-  icon,
-  title,
-  message,
-  features,
-  badge = 'Jald aa raha hai',
-  action,
-}: ComingSoonProps) {
+export function ComingSoon({ icon, title, message, features, badge, action }: ComingSoonProps) {
   return (
     <ScrollView
       className="flex-1 bg-background"
