@@ -1,23 +1,21 @@
 import { router } from 'expo-router';
 
 import { FEATURES } from '@/core/config/features';
+import { useI18n } from '@/core/i18n';
 import { ComingSoon, EmptyState, Screen } from '@/shared/ui';
 
 /** Khet (land) listings (Phase 5). Until it ships, explains what is coming. */
 export default function KhetScreen() {
+  const { t } = useI18n();
   if (!FEATURES.khet) {
     return (
       <ComingSoon
         icon="map-outline"
-        title="Khet Listings"
-        message="Zameen dene wale aur kheti karne wale seedhe milenge, bina beech ke dalaal ke."
-        features={[
-          'Zameen theke, batai ya partnership par dein ya lein',
-          'Rakba, mitti, paani ka source aur photos ke saath listing',
-          'Rajya aur zile se filter',
-          'Owner se seedha sampark',
-        ]}
-        action={{ title: 'Tab tak Fasal Calendar dekhein', onPress: () => router.navigate('/') }}
+        badge={t('soon.badge')}
+        title={t('khet.soonTitle')}
+        message={t('khet.soonMessage')}
+        features={[t('khet.soon1'), t('khet.soon2'), t('khet.soon3'), t('khet.soon4')]}
+        action={{ title: t('soon.toFasal'), onPress: () => router.navigate('/') }}
       />
     );
   }

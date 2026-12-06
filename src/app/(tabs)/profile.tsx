@@ -6,12 +6,13 @@ import { Alert, Linking, Platform, Pressable, Text, View } from 'react-native';
 import { APP_INFO } from '@/core/config/app';
 import { FEATURES } from '@/core/config/features';
 import { getUserMessage } from '@/core/errors';
+import { useI18n } from '@/core/i18n';
 import { formatIndianMobile } from '@/features/auth/domain/phone';
 import { ROLE_INFO } from '@/features/auth/domain/types';
 import { useAuth, useSignedInUser } from '@/features/auth/hooks/AuthProvider';
 import { useStateName } from '@/features/auth/hooks/useStateOptions';
 import { colors } from '@/shared/theme/colors';
-import { Button, Card, Screen } from '@/shared/ui';
+import { Button, Card, LanguagePicker, Screen } from '@/shared/ui';
 
 /** Logged-in profile when login is on (v1.1+); a guest screen before that (v1.0). */
 export default function ProfileScreen() {
@@ -19,35 +20,38 @@ export default function ProfileScreen() {
 }
 
 function GuestProfile() {
+  const { t } = useI18n();
   return (
     <Screen scroll className="w-full max-w-[640px] self-center pb-12">
       <Card className="items-center gap-3 py-6">
         <View className="h-20 w-20 items-center justify-center rounded-full bg-primary-50">
           <Ionicons name="person" size={36} color={colors.primary[600]} />
         </View>
-        <Text className="text-xl font-bold text-ink">Mehmaan</Text>
-        <Text className="text-center text-sm text-ink-muted">
-          Abhi bina login ke poora Fasal Calendar aur 3D naap use kar sakte hain.
-        </Text>
+        <Text className="text-xl font-bold text-ink">{t('profile.guestName')}</Text>
+        <Text className="text-center text-sm text-ink-muted">{t('profile.guestHint')}</Text>
+      </Card>
+
+      <Card>
+        <LanguagePicker />
       </Card>
 
       <Card className="gap-3">
         <View className="flex-row items-center gap-2">
           <Ionicons name="time-outline" size={18} color={colors.earth[700]} />
-          <Text className="text-base font-bold text-ink">Login jald aa raha hai</Text>
+          <Text className="text-base font-bold text-ink">{t('profile.loginSoonTitle')}</Text>
         </View>
-        <Text className="text-sm text-ink-muted">
-          Agle update mein mobile number aur OTP se login hoga. Uske saath:
-        </Text>
-        {[
-          'Fauji ya Kisan ki pehchaan wali profile',
-          'Community mein post aur sawaal',
-          'Khet listings dena aur dekhna',
-          'Verified Fauji badge',
-        ].map((f) => (
-          <View key={f} className="flex-row items-start gap-3">
+        <Text className="text-sm text-ink-muted">{t('profile.loginSoonMessage')}</Text>
+        {(
+          [
+            'profile.loginSoon1',
+            'profile.loginSoon2',
+            'profile.loginSoon3',
+            'profile.loginSoon4',
+          ] as const
+        ).map((key) => (
+          <View key={key} className="flex-row items-start gap-3">
             <Ionicons name="checkmark-circle" size={18} color={colors.primary[600]} />
-            <Text className="flex-1 text-sm text-ink">{f}</Text>
+            <Text className="flex-1 text-sm text-ink">{t(key)}</Text>
           </View>
         ))}
       </Card>
@@ -55,25 +59,25 @@ function GuestProfile() {
       <Card className="gap-1 p-2">
         <LinkRow
           icon="information-circle-outline"
-          label="App ke baare mein"
+          label={t('profile.about')}
           onPress={() => router.push('/about')}
         />
         <LinkRow
           icon="document-text-outline"
-          label="Privacy Policy"
+          label={t('profile.privacy')}
           external
           onPress={() => void Linking.openURL(APP_INFO.privacyPolicyUrl)}
         />
         <LinkRow
           icon="mail-outline"
-          label={`Sampark: ${APP_INFO.contactEmail}`}
+          label={t('profile.contact', { email: APP_INFO.contactEmail })}
           external
           onPress={() => void Linking.openURL(`mailto:${APP_INFO.contactEmail}`)}
         />
       </Card>
 
       <Text className="text-center text-xs text-ink-muted">
-        {APP_INFO.name} · Version {APP_INFO.version}
+        {APP_INFO.name} · {t('profile.version', { version: APP_INFO.version })}
       </Text>
     </Screen>
   );

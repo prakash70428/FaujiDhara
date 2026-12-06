@@ -1,0 +1,53 @@
+import type { Messages } from './hinglish';
+
+/** UI text, English. Plain, standard farming terms. */
+export const en = {
+  'tab.feed': 'Feed',
+  'tab.khet': 'Farm',
+  'tab.fasal': 'Crops',
+  'tab.profile': 'Profile',
+  'title.fasal': 'Crop Calendar',
+
+  'fasal.seasonsTitle': '3 Crop Seasons',
+  'fasal.sowing': 'Sowing',
+  'fasal.harvest': 'Harvest',
+  'fasal.examples': 'e.g., {list}',
+  'fasal.searchPlaceholder': 'Search state or region (e.g., Punjab, South)',
+  'fasal.searchLabel': 'Search states',
+  'fasal.sectionStates': 'States ({count})',
+  'fasal.sectionUts': 'Union Territories ({count})',
+  'fasal.emptyTitle': 'No state found',
+  'fasal.emptyMessage': 'Try another name.',
+
+  'soon.badge': 'Coming soon',
+  'soon.toFasal': 'Explore the Crop Calendar meanwhile',
+  'feed.soonTitle': 'Veteran–Farmer Community',
+  'feed.soonMessage':
+    'A space for veterans and farmers to share experience, ask questions and learn from each other.',
+  'feed.soon1': 'Farming experience and tips, with photos',
+  'feed.soon2': 'Ask questions, get answers from people near you',
+  'feed.soon3': 'Posts from your state and district first',
+  'feed.soon4': 'Verified veteran profiles',
+  'khet.soonTitle': 'Farm Listings',
+  'khet.soonMessage': 'Landowners and farmers connect directly, without middlemen.',
+  'khet.soon1': 'Give or take land on lease, crop-share or partnership',
+  'khet.soon2': 'Listings with area, soil, water source and photos',
+  'khet.soon3': 'Filter by state and district',
+  'khet.soon4': 'Contact the owner directly',
+
+  'profile.guestName': 'Guest',
+  'profile.guestHint': 'Use the full Crop Calendar and 3D measurements without logging in.',
+  'profile.loginSoonTitle': 'Login coming soon',
+  'profile.loginSoonMessage': 'The next update adds login with mobile number and OTP, with:',
+  'profile.loginSoon1': 'A profile as a veteran or a farmer',
+  'profile.loginSoon2': 'Posts and questions in the community',
+  'profile.loginSoon3': 'Posting and browsing farm listings',
+  'profile.loginSoon4': 'Verified veteran badge',
+  'profile.about': 'About the app',
+  'profile.privacy': 'Privacy Policy',
+  'profile.contact': 'Contact: {email}',
+  'profile.version': 'Version {version}',
+  'lang.title': 'Language',
+  'lang.subtitle': 'Which language should the app use?',
+  'lang.switchLabel': 'Change language',
+} as const satisfies Messages;

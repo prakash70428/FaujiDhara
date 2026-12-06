@@ -6,4 +6,5 @@ export { EmptyState } from './EmptyState';
 export { ErrorBoundary } from './ErrorBoundary';
 export { ErrorFallback } from './ErrorFallback';
 export { Input, type InputProps } from './Input';
+export { LanguagePicker, LanguagePill } from './LanguageSwitcher';
 export { Screen } from './Screen';

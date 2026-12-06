@@ -7,6 +7,7 @@
  */
 import { ALL_PLANTS, PLANTS_BY_ID } from '../src/features/crops/data/plants';
 import { STATES } from '../src/features/crops/data/states';
+import { STATE_TEXT } from '../src/features/crops/data/statesText';
 import type { PlantCategory } from '../src/features/crops/domain/types';
 
 const errors: string[] = [];
@@ -65,6 +66,19 @@ for (const s of STATES) {
 const used = new Set(STATES.flatMap((s) => CATEGORIES.flatMap((c) => s.crops[c])));
 for (const p of ALL_PLANTS) {
   if (!used.has(p.id)) errors.push(`${p.id}: not used in any state list`);
+}
+
+// 4. Every state has its English and Hindi text, and there is no text for unknown states.
+
+for (const s of STATES) {
+  const t = STATE_TEXT[s.id];
+  if (!t) errors.push(`${s.id}: missing in statesText.ts (Hindi name, English/Hindi tagline)`);
+  else if (!t.nameHi.trim() || !t.aboutEn.trim() || !t.aboutHi.trim()) {
+    errors.push(`${s.id}: empty translation in statesText.ts`);
+  }
+}
+for (const id of Object.keys(STATE_TEXT)) {
+  if (!stateIds.has(id)) errors.push(`statesText.ts: "${id}" is not a known state id`);
 }
 
 const counts = CATEGORIES.map((c) => `${c}: ${ALL_PLANTS.filter((p) => p.category === c).length}`);
