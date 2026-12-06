@@ -40,6 +40,14 @@
           "resizeMode": "contain",
           "backgroundColor": "#556B2F"
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class expo.modules.gl.** { *; }"
+          }
+        }
       ]
     ],
     "scheme": "faujidhara",
