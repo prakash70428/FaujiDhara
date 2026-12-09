@@ -3,9 +3,11 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
 import { CategoryTabs } from '@/features/crops/components/CategoryTabs';
 import { PlantListCard } from '@/features/crops/components/PlantListCard';
-import { CATEGORY_LABEL, monthName } from '@/features/crops/domain/format';
+import { CATEGORY_TEXT, monthLabel } from '@/features/crops/data/labels';
+import { stateText } from '@/features/crops/data/statesText';
 import type { PlantCategory } from '@/features/crops/domain/types';
 import { useStateCrops } from '@/features/crops/hooks/useStateCrops';
 import { cn } from '@/shared/lib/cn';
@@ -14,10 +16,13 @@ import { Card, EmptyState } from '@/shared/ui';
 
 /** One state/UT: category tabs, "sow this month" filter, and a 2-column grid of plants. */
 export default function StateScreen() {
+  const { t, pick, lang } = useI18n();
   const { stateId } = useLocalSearchParams<{ stateId: string }>();
   const [category, setCategory] = useState<PlantCategory>('vegetable');
   const [onlySowNow, setOnlySowNow] = useState(false);
   const { state, items, month } = useStateCrops(stateId, category, onlySowNow);
+  const text = stateText(state);
+  const monthText = monthLabel(month, lang);
 
   const counts = useMemo(
     () => ({
@@ -31,7 +36,7 @@ export default function StateScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: state.name }} />
+      <Stack.Screen options={{ title: pick(text.name) }} />
       <FlatList
         // Plain style props: NativeWind v4 doesn't map className on virtualized lists.
         style={{ flex: 1, backgroundColor: colors.background }}
@@ -44,9 +49,10 @@ export default function StateScreen() {
           <View className="mb-1 gap-4">
             <Card className="gap-1">
               <Text className="text-xs font-semibold uppercase text-ink-muted">
-                {state.kind === 'ut' ? 'Kendra Shasit Pradesh' : 'Rajya'} • {state.region}
+                {state.kind === 'ut' ? t('state.kindUt') : t('state.kindState')} •{' '}
+                {pick(text.region)}
               </Text>
-              <Text className="text-base text-ink">{state.about}</Text>
+              <Text className="text-base text-ink">{pick(text.about)}</Text>
               {state.note ? (
                 <Text className="mt-1 text-sm text-earth-700">ⓘ {state.note}</Text>
               ) : null}
@@ -69,12 +75,12 @@ export default function StateScreen() {
                 color={onlySowNow ? colors.primary[600] : colors.ink.muted}
               />
               <Text className="text-sm font-medium text-ink">
-                Sirf {monthName(month)} mein boyi jaane wali
+                {t('state.sowNowFilter', { month: monthText })}
               </Text>
             </Pressable>
 
             <Text className="text-lg font-bold text-ink">
-              {CATEGORY_LABEL[category].titleHi} ({items.length})
+              {pick(CATEGORY_TEXT[category])} ({items.length})
             </Text>
           </View>
         }
@@ -93,8 +99,8 @@ export default function StateScreen() {
         ListEmptyComponent={
           <EmptyState
             icon="calendar-outline"
-            title={`${monthName(month)} mein inme se kuch nahi boya jaata`}
-            message="Filter hata kar poori list dekhein."
+            title={t('state.emptyTitle', { month: monthText })}
+            message={t('state.emptyMessage')}
           />
         }
       />

@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
 import { cn } from '@/shared/lib/cn';
 import { colors } from '@/shared/theme/colors';
 
-import { CATEGORY_LABEL } from '../domain/format';
+import { CATEGORY_TEXT } from '../data/labels';
 import type { PlantCategory } from '../domain/types';
 
 import { CATEGORY_ICON } from './categoryIcon';
@@ -18,6 +19,7 @@ type CategoryTabsProps = {
 };
 
 export function CategoryTabs({ selected, onSelect, counts }: CategoryTabsProps) {
+  const { pick } = useI18n();
   return (
     <View className="flex-row gap-2">
       {ORDER.map((c) => {
@@ -41,7 +43,7 @@ export function CategoryTabs({ selected, onSelect, counts }: CategoryTabsProps) 
               color={active ? '#fff' : colors.primary[600]}
             />
             <Text className={cn('text-xs font-semibold', active ? 'text-white' : 'text-ink')}>
-              {CATEGORY_LABEL[c].titleHi}
+              {pick(CATEGORY_TEXT[c])}
             </Text>
             <Text className={cn('text-[10px]', active ? 'text-primary-100' : 'text-ink-muted')}>
               {counts[c]}

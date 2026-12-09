@@ -59,6 +59,78 @@ export const hinglish = {
   'lang.title': 'Bhasha / Language',
   'lang.subtitle': 'App ka text kis bhasha mein dikhe?',
   'lang.switchLabel': 'Bhasha badlein',
+
+  // State page
+  'state.kindState': 'Rajya',
+  'state.kindUt': 'Kendra Shasit Pradesh',
+  'state.sowNowFilter': 'Sirf {month} mein boyi jaane wali',
+  'state.emptyTitle': '{month} mein inme se kuch nahi boya jaata',
+  'state.emptyMessage': 'Filter hata kar poori list dekhein.',
+  'plantCard.sowNow': 'Abhi boyein',
+  'plantCard.root': '{value} jad',
+
+  // Plant page
+  'plant.companions': 'Saathi paudhe (saath lagayein)',
+  'plant.avoid': 'Inse door rakhein',
+  'facts.sowing': 'Boai / ropai',
+  'facts.harvest': 'Fasal / katai',
+  'facts.season': 'Mausam',
+  'facts.water': 'Paani',
+  'facts.sun': 'Dhoop',
+  'facts.lifecycle': 'Jeevan chakra',
+  'facts.soil': 'Mitti',
+  'months.allYear': 'Saal bhar',
+  'tip.title': 'Khet ki salah',
+  'tip.disclaimer':
+    'Naap aur mahine aam haalaat ke anumaan hain — kism, mitti aur mausam ke hisab se badal sakte hain. Apne nazdeeki Krishi Vigyan Kendra (KVK) se zaroor milayein.',
+
+  // 3D card
+  'd3.hint': 'Ek ungli se ghumayein • do ungli se zoom • naap feet (ft) mein',
+  'd3.xray': 'Mitti X-Ray',
+  'd3.dims': 'Naap',
+  'd3.human': 'Insaan (5.5 ft)',
+  'd3.stageTitle': 'Badhvar ki avastha',
+  'd3.zoomIn': 'Zoom in',
+  'd3.zoomOut': 'Zoom out',
+  'd3.reset': 'View reset karein',
+  'd3.fallback': 'Is phone par 3D nahi chal paaya. Neeche diye gaye naap poori jaankari dete hain.',
+  'stage.seedling': 'Paudh',
+  'stage.vegetative': 'Badhvar',
+  'stage.flowering': 'Phool',
+  'stage.harvest': 'Fasal taiyar',
+  'stage.years': '{n} saal',
+  'stage.mature': 'Poora ({n}+ saal)',
+  'dims.above': 'Zameen ke upar',
+  'dims.below': 'Zameen ke neeche',
+  'dims.height': 'Oonchai',
+  'dims.spread': 'Failaav (chaudai)',
+  'dims.rootDepth': 'Jad ki gehrai',
+  'dims.rootSpread': 'Jad ka failaav',
+
+  // About
+  'about.title': 'App ke baare mein',
+  'about.tagline':
+    'Faujiyon aur Kisanon ke liye kheti ki jaankari: har rajya ki fasal, mausam ke hisaab se buaai, aur paudhon ka asli naap 3D mein.',
+  'about.offline': 'Poora app bina internet ke chalta hai.',
+  'about.noData': 'Ye version aapki koi bhi personal jaankari nahi leta, na kisi ko bhejta hai.',
+  'about.advice':
+    'Fasal aur naap ki jaankari aam margdarshan hai. Apne ilaake ke krishi vibhag (KVK) se bhi salah lein.',
+  'about.source': 'Source code',
+
+  // Errors and fallback screens
+  'error.title': 'Kuch gadbad ho gayi',
+  'error.retry': 'Dobara try karein',
+  'error.NETWORK': 'Internet connection check karein aur dobara try karein.',
+  'error.UNAUTHORIZED': 'Kripya dobara login karein.',
+  'error.FORBIDDEN': 'Aapko ye karne ki permission nahi hai.',
+  'error.NOT_FOUND': 'Ye cheez nahi mili.',
+  'error.VALIDATION': 'Di gayi jaankari check karein.',
+  'error.RATE_LIMITED': 'Bahut baar try ho gaya. Ek minute baad dobara try karein.',
+  'error.CONFIG': 'App ka setup adhoora hai. Developer se sampark karein.',
+  'error.UNKNOWN': 'Kuch gadbad ho gayi. Thodi der baad try karein.',
+  'notFound.header': 'Nahi mila',
+  'notFound.title': 'Ye page nahi mila',
+  'notFound.home': 'Home pe jaayein',
 } as const;
 
 export type MessageKey = keyof typeof hinglish;

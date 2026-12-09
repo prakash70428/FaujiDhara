@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, Text } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
 import type { GrowthStage } from '@/features/crops/domain/growth';
 import { cn } from '@/shared/lib/cn';
 
@@ -14,6 +15,13 @@ type StageSelectorProps = {
  * and big tap targets are easier in the field than dragging a tiny thumb.
  */
 export function StageSelector({ stages, selected, onSelect }: StageSelectorProps) {
+  const { t } = useI18n();
+  const label = (s: GrowthStage) =>
+    s.kind === 'years'
+      ? t('stage.years', { n: s.years ?? 0 })
+      : s.kind === 'mature'
+        ? t('stage.mature', { n: s.years ?? 0 })
+        : t(`stage.${s.kind}`);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
       {stages.map((s) => {
@@ -32,7 +40,7 @@ export function StageSelector({ stages, selected, onSelect }: StageSelectorProps
             )}
           >
             <Text className={cn('text-sm font-semibold', active ? 'text-white' : 'text-ink')}>
-              {s.label}
+              {label(s)}
             </Text>
           </Pressable>
         );

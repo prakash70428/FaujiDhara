@@ -5,6 +5,7 @@ import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 
 import { dimensionsAt, stagesFor } from '@/features/crops/domain/growth';
 import type { Plant } from '@/features/crops/domain/types';
+import { useI18n } from '@/core/i18n';
 import { cn } from '@/shared/lib/cn';
 import { colors } from '@/shared/theme/colors';
 import { Card, ErrorBoundary } from '@/shared/ui';
@@ -23,6 +24,7 @@ import { StageSelector } from './StageSelector';
 const WIDE_BREAKPOINT = 1024;
 
 export function Plant3DCard({ plant }: { plant: Plant }) {
+  const { t } = useI18n();
   const { width: windowWidth } = useWindowDimensions();
   const wide = windowWidth >= WIDE_BREAKPOINT;
   const stages = useMemo(() => stagesFor(plant), [plant]);
@@ -54,35 +56,33 @@ export function Plant3DCard({ plant }: { plant: Plant }) {
           />
         </ErrorBoundary>
 
-        <Text className="text-center text-xs text-ink-muted">
-          Ek ungli se ghumayein • do ungli se zoom • naap feet (ft) mein
-        </Text>
+        <Text className="text-center text-xs text-ink-muted">{t('d3.hint')}</Text>
       </View>
 
       <View className={cn('gap-4', wide && 'w-96')}>
         <View className="flex-row flex-wrap gap-2">
           <Toggle
             icon="scan"
-            label="Mitti X-Ray"
+            label={t('d3.xray')}
             active={xray}
             onPress={() => setXray((v) => !v)}
           />
           <Toggle
             icon="resize"
-            label="Naap"
+            label={t('d3.dims')}
             active={showDims}
             onPress={() => setShowDims((v) => !v)}
           />
           <Toggle
             icon="body"
-            label="Insaan (5.5 ft)"
+            label={t('d3.human')}
             active={showHuman}
             onPress={() => setShowHuman((v) => !v)}
           />
         </View>
 
         <View className="gap-2">
-          <Text className="text-sm font-semibold text-ink">Badhvar ki avastha</Text>
+          <Text className="text-sm font-semibold text-ink">{t('d3.stageTitle')}</Text>
           <StageSelector stages={stages} selected={stage.key} onSelect={setStageKey} />
         </View>
 
@@ -122,12 +122,11 @@ function Toggle({
 }
 
 function Viewer3DFallback({ error }: { error: Error }) {
+  const { t } = useI18n();
   return (
     <View className="h-48 items-center justify-center gap-2 rounded-2xl bg-background p-6">
       <Ionicons name="cube-outline" size={32} color={colors.ink.muted} />
-      <Text className="text-center text-sm text-ink-muted">
-        Is phone par 3D nahi chal paaya. Neeche diye gaye naap poori jaankari dete hain.
-      </Text>
+      <Text className="text-center text-sm text-ink-muted">{t('d3.fallback')}</Text>
       {/* Technical detail, so a tester's screenshot tells us what failed on that phone. */}
       <Text selectable className="text-center text-[10px] text-ink-muted/70" numberOfLines={3}>
         {error.message}

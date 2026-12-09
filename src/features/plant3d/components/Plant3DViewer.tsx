@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 
 import type { Plant } from '@/features/crops/domain/types';
+import { useI18n } from '@/core/i18n';
 import { colors } from '@/shared/theme/colors';
 
 import { OrbitController } from '../domain/orbit';
@@ -54,6 +55,7 @@ export function Plant3DViewer({
   showDimensions,
   height: fixedHeight,
 }: Plant3DViewerProps) {
+  const { t } = useI18n();
   const { height: windowHeight } = useWindowDimensions();
   const [width, setWidth] = useState(0);
   const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
@@ -109,9 +111,13 @@ export function Plant3DViewer({
       </View>
 
       <View className="absolute right-2 top-2 gap-2">
-        <RoundButton icon="add" label="Zoom in" onPress={() => controller.zoomBy(0.8)} />
-        <RoundButton icon="remove" label="Zoom out" onPress={() => controller.zoomBy(1.25)} />
-        <RoundButton icon="refresh" label="View reset karein" onPress={() => controller.reset()} />
+        <RoundButton icon="add" label={t('d3.zoomIn')} onPress={() => controller.zoomBy(0.8)} />
+        <RoundButton
+          icon="remove"
+          label={t('d3.zoomOut')}
+          onPress={() => controller.zoomBy(1.25)}
+        />
+        <RoundButton icon="refresh" label={t('d3.reset')} onPress={() => controller.reset()} />
       </View>
     </View>
   );

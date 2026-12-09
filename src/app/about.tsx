@@ -1,46 +1,43 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
+import { Stack } from 'expo-router';
 import { Linking, Pressable, Text, View } from 'react-native';
 
 import { APP_INFO } from '@/core/config/app';
+import { useI18n } from '@/core/i18n';
 import { colors } from '@/shared/theme/colors';
 import { Card, Screen } from '@/shared/ui';
 
 /** Version, what the app does with data, and the privacy policy link. */
 export default function AboutScreen() {
+  const { t } = useI18n();
   return (
     <Screen scroll className="w-full max-w-[640px] self-center pb-12">
+      <Stack.Screen options={{ title: t('about.title') }} />
       <Card className="items-center gap-2 py-6">
         <View className="h-16 w-16 items-center justify-center rounded-2xl bg-primary-600">
           <Ionicons name="leaf" size={32} color="#fff" />
         </View>
         <Text className="text-xl font-bold text-ink">{APP_INFO.name}</Text>
-        <Text className="text-sm text-ink-muted">Version {APP_INFO.version}</Text>
-        <Text className="text-center text-base text-ink-muted">
-          Faujiyon aur Kisanon ke liye kheti ki jaankari: har rajya ki fasal, mausam ke hisaab se
-          buaai, aur paudhon ka asli naap 3D mein.
+        <Text className="text-sm text-ink-muted">
+          {t('profile.version', { version: APP_INFO.version })}
         </Text>
+        <Text className="text-center text-base text-ink-muted">{t('about.tagline')}</Text>
       </Card>
 
       <Card className="gap-3">
-        <Fact icon="cloud-offline-outline" text="Poora app bina internet ke chalta hai." />
-        <Fact
-          icon="shield-checkmark-outline"
-          text="Ye version aapki koi bhi personal jaankari nahi leta, na kisi ko bhejta hai."
-        />
-        <Fact
-          icon="information-circle-outline"
-          text="Fasal aur naap ki jaankari aam margdarshan hai. Apne ilaake ke krishi vibhag (KVK) se bhi salah lein."
-        />
+        <Fact icon="cloud-offline-outline" text={t('about.offline')} />
+        <Fact icon="shield-checkmark-outline" text={t('about.noData')} />
+        <Fact icon="information-circle-outline" text={t('about.advice')} />
       </Card>
 
       <Card className="gap-1 p-2">
         <LinkRow
           icon="document-text-outline"
-          label="Privacy Policy"
+          label={t('profile.privacy')}
           url={APP_INFO.privacyPolicyUrl}
         />
-        <LinkRow icon="logo-github" label="Source code" url={APP_INFO.sourceUrl} />
+        <LinkRow icon="logo-github" label={t('about.source')} url={APP_INFO.sourceUrl} />
       </Card>
     </Screen>
   );

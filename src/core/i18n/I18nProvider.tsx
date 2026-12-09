@@ -8,6 +8,15 @@ import { DEFAULT_LANG, isLang, type Lang, type Localized } from './types';
 
 const STORAGE_KEY = 'faujidhara.lang';
 
+/**
+ * The saved language, read straight from storage. For code that may run outside the
+ * provider, such as the crash screen or plain functions like getUserMessage().
+ */
+export function savedLang(): Lang {
+  const saved = kv.get(STORAGE_KEY);
+  return isLang(saved) ? saved : DEFAULT_LANG;
+}
+
 type I18nValue = {
   lang: Lang;
   setLang: (lang: Lang) => void;
@@ -24,10 +33,7 @@ const I18nContext = createContext<I18nValue | null>(null);
  * first frame is already in the right language. Changing it re-renders every screen.
  */
 export function I18nProvider({ children }: PropsWithChildren) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const saved = kv.get(STORAGE_KEY);
-    return isLang(saved) ? saved : DEFAULT_LANG;
-  });
+  const [lang, setLangState] = useState<Lang>(savedLang);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);

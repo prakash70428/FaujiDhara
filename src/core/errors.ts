@@ -1,3 +1,7 @@
+import { savedLang } from './i18n/I18nProvider';
+import { translate } from './i18n/translate';
+import type { Lang } from './i18n/types';
+
 /**
  * One error type for the whole app.
  *
@@ -27,18 +31,6 @@ export class AppError extends Error {
   }
 }
 
-/** Messages shown to the user. Kept here so Hindi translations can replace them in Phase 9. */
-const USER_MESSAGES: Record<AppErrorCode, string> = {
-  NETWORK: 'Internet connection check karein aur dobara try karein.',
-  UNAUTHORIZED: 'Kripya dobara login karein.',
-  FORBIDDEN: 'Aapko ye karne ki permission nahi hai.',
-  NOT_FOUND: 'Ye cheez nahi mili.',
-  VALIDATION: 'Di gayi jaankari check karein.',
-  RATE_LIMITED: 'Bahut baar try ho gaya. Ek minute baad dobara try karein.',
-  CONFIG: 'App ka setup adhoora hai. Developer se sampark karein.',
-  UNKNOWN: 'Kuch gadbad ho gayi. Thodi der baad try karein.',
-};
-
 /** Converts anything that was thrown into an AppError. */
 export function toAppError(error: unknown): AppError {
   if (error instanceof AppError) return error;
@@ -49,6 +41,7 @@ export function toAppError(error: unknown): AppError {
   return new AppError('UNKNOWN', message, error);
 }
 
-export function getUserMessage(error: unknown): string {
-  return USER_MESSAGES[toAppError(error).code];
+/** A friendly message for the user, in the app language (texts live in core/i18n/messages). */
+export function getUserMessage(error: unknown, lang: Lang = savedLang()): string {
+  return translate(lang, `error.${toAppError(error).code}`);
 }
