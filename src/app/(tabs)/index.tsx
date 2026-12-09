@@ -6,11 +6,12 @@ import { useI18n } from '@/core/i18n';
 import { SeasonGuide } from '@/features/crops/components/SeasonGuide';
 import { StateListItem } from '@/features/crops/components/StateListItem';
 import { useStateDirectory } from '@/features/crops/hooks/useStateDirectory';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 import { EmptyState, Input } from '@/shared/ui';
 
 /** Fasal tab: season guide on top, then all 28 states and 8 UTs A→Z with search. */
 export default function FasalScreen() {
+  const colors = useThemeColors();
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const sections = useStateDirectory(query);

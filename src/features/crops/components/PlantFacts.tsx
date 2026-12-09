@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { Text, View } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { LEVEL_TEXT, LIFECYCLE_TEXT, monthLabel, SEASON_TEXT, SUN_TEXT } from '../data/labels';
 import { formatMonths } from '../domain/format';
@@ -13,6 +13,7 @@ type Fact = { icon: ComponentProps<typeof Ionicons>['name']; label: string; valu
 
 /** Quick farming facts in a 2-column grid. */
 export function PlantFacts({ plant, sowMonths }: { plant: Plant; sowMonths: readonly Month[] }) {
+  const colors = useThemeColors();
   const { t, pick, lang } = useI18n();
 
   const facts: Fact[] = [

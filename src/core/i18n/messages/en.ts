@@ -118,4 +118,12 @@ export const en = {
   'notFound.header': 'Not found',
   'notFound.title': 'This page was not found',
   'notFound.home': 'Go to home',
+
+  'theme.title': 'Theme',
+  'theme.subtitle': 'App colors: light for daytime, dark is easier on the eyes at night.',
+  'theme.system': 'Same as phone (System)',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'theme.toLight': 'Switch to light theme',
+  'theme.toDark': 'Switch to dark theme',
 } as const satisfies Messages;

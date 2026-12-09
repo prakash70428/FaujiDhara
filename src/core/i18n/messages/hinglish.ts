@@ -131,6 +131,15 @@ export const hinglish = {
   'notFound.header': 'Nahi mila',
   'notFound.title': 'Ye page nahi mila',
   'notFound.home': 'Home pe jaayein',
+
+  // Theme
+  'theme.title': 'Theme',
+  'theme.subtitle': 'App ka rang: din mein light, raat mein dark aankhon ko aaraam deta hai.',
+  'theme.system': 'Phone jaisa (System)',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'theme.toLight': 'Light theme lagayein',
+  'theme.toDark': 'Dark theme lagayein',
 } as const;
 
 export type MessageKey = keyof typeof hinglish;

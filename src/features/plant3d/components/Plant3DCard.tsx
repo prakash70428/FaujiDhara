@@ -7,7 +7,7 @@ import { dimensionsAt, stagesFor } from '@/features/crops/domain/growth';
 import type { Plant } from '@/features/crops/domain/types';
 import { useI18n } from '@/core/i18n';
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 import { Card, ErrorBoundary } from '@/shared/ui';
 
 import { toSceneSize } from '../domain/sceneLayout';
@@ -103,6 +103,7 @@ function Toggle({
   active: boolean;
   onPress: () => void;
 }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       accessibilityRole="switch"
@@ -122,6 +123,7 @@ function Toggle({
 }
 
 function Viewer3DFallback({ error }: { error: Error }) {
+  const colors = useThemeColors();
   const { t } = useI18n();
   return (
     <View className="h-48 items-center justify-center gap-2 rounded-2xl bg-background p-6">

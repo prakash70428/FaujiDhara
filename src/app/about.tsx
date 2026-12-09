@@ -5,7 +5,7 @@ import { Linking, Pressable, Text, View } from 'react-native';
 
 import { APP_INFO } from '@/core/config/app';
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 import { Card, Screen } from '@/shared/ui';
 
 /** Version, what the app does with data, and the privacy policy link. */
@@ -46,6 +46,7 @@ export default function AboutScreen() {
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 function Fact({ icon, text }: { icon: IconName; text: string }) {
+  const colors = useThemeColors();
   return (
     <View className="flex-row items-start gap-3">
       <Ionicons name={icon} size={20} color={colors.primary[600]} />
@@ -55,6 +56,7 @@ function Fact({ icon, text }: { icon: IconName; text: string }) {
 }
 
 function LinkRow({ icon, label, url }: { icon: IconName; label: string; url: string }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       accessibilityRole="link"

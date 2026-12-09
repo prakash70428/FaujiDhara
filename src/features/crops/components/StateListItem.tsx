@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { stateText } from '../data/statesText';
 import type { IndianState } from '../domain/types';
@@ -10,6 +10,7 @@ import type { IndianState } from '../domain/types';
 type StateListItemProps = { state: IndianState; onPress: () => void };
 
 export function StateListItem({ state, onPress }: StateListItemProps) {
+  const colors = useThemeColors();
   const { pick } = useI18n();
   const text = stateText(state);
   const name = pick(text.name);

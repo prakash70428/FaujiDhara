@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { Button } from './Button';
 
@@ -24,6 +24,7 @@ type ComingSoonProps = {
  * so the tab feels intentional (and passes store review) instead of empty.
  */
 export function ComingSoon({ icon, title, message, features, badge, action }: ComingSoonProps) {
+  const colors = useThemeColors();
   return (
     <ScrollView
       className="flex-1 bg-background"

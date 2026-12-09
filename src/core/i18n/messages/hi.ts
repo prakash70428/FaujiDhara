@@ -116,4 +116,12 @@ export const hi = {
   'notFound.header': 'नहीं मिला',
   'notFound.title': 'यह पेज नहीं मिला',
   'notFound.home': 'होम पर जाएँ',
+
+  'theme.title': 'थीम',
+  'theme.subtitle': 'ऐप का रंग: दिन में लाइट, रात में डार्क आँखों को आराम देता है।',
+  'theme.system': 'फ़ोन जैसा (सिस्टम)',
+  'theme.light': 'लाइट',
+  'theme.dark': 'डार्क',
+  'theme.toLight': 'लाइट थीम लगाएँ',
+  'theme.toDark': 'डार्क थीम लगाएँ',
 } as const satisfies Messages;

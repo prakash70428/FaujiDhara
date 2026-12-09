@@ -11,11 +11,12 @@ import { stateText } from '@/features/crops/data/statesText';
 import type { PlantCategory } from '@/features/crops/domain/types';
 import { useStateCrops } from '@/features/crops/hooks/useStateCrops';
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 import { Card, EmptyState } from '@/shared/ui';
 
 /** One state/UT: category tabs, "sow this month" filter, and a 2-column grid of plants. */
 export default function StateScreen() {
+  const colors = useThemeColors();
   const { t, pick, lang } = useI18n();
   const { stateId } = useLocalSearchParams<{ stateId: string }>();
   const [category, setCategory] = useState<PlantCategory>('vegetable');

@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { CATEGORY_TEXT } from '../data/labels';
 import type { PlantCategory } from '../domain/types';
@@ -19,6 +19,7 @@ type CategoryTabsProps = {
 };
 
 export function CategoryTabs({ selected, onSelect, counts }: CategoryTabsProps) {
+  const colors = useThemeColors();
   const { pick } = useI18n();
   return (
     <View className="flex-row gap-2">
@@ -45,7 +46,7 @@ export function CategoryTabs({ selected, onSelect, counts }: CategoryTabsProps) 
             <Text className={cn('text-xs font-semibold', active ? 'text-white' : 'text-ink')}>
               {pick(CATEGORY_TEXT[c])}
             </Text>
-            <Text className={cn('text-[10px]', active ? 'text-primary-100' : 'text-ink-muted')}>
+            <Text className={cn('text-[10px]', active ? 'text-white/80' : 'text-ink-muted')}>
               {counts[c]}
             </Text>
           </Pressable>

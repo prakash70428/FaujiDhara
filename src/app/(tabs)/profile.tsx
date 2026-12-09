@@ -11,8 +11,8 @@ import { formatIndianMobile } from '@/features/auth/domain/phone';
 import { ROLE_INFO } from '@/features/auth/domain/types';
 import { useAuth, useSignedInUser } from '@/features/auth/hooks/AuthProvider';
 import { useStateName } from '@/features/auth/hooks/useStateOptions';
-import { colors } from '@/shared/theme/colors';
-import { Button, Card, LanguagePicker, Screen } from '@/shared/ui';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
+import { Button, Card, LanguagePicker, Screen, ThemePicker } from '@/shared/ui';
 
 /** Logged-in profile when login is on (v1.1+); a guest screen before that (v1.0). */
 export default function ProfileScreen() {
@@ -20,6 +20,7 @@ export default function ProfileScreen() {
 }
 
 function GuestProfile() {
+  const colors = useThemeColors();
   const { t } = useI18n();
   return (
     <Screen scroll className="w-full max-w-[640px] self-center pb-12">
@@ -33,6 +34,10 @@ function GuestProfile() {
 
       <Card>
         <LanguagePicker />
+      </Card>
+
+      <Card>
+        <ThemePicker />
       </Card>
 
       <Card className="gap-3">
@@ -94,6 +99,7 @@ function LinkRow({
   external?: boolean;
   onPress: () => void;
 }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       accessibilityRole={external ? 'link' : 'button'}
@@ -113,6 +119,7 @@ function LinkRow({
 
 /** The logged-in user's profile, with edit and logout. */
 function SignedInProfile() {
+  const colors = useThemeColors();
   const { session, profile } = useSignedInUser();
   const { signOut } = useAuth();
   const stateName = useStateName(profile.stateId) ?? profile.stateId;
@@ -192,6 +199,7 @@ function Row({
   label: string;
   value: string;
 }) {
+  const colors = useThemeColors();
   return (
     <View className="flex-row items-center gap-3">
       <Ionicons name={icon} size={20} color={colors.primary[600]} />

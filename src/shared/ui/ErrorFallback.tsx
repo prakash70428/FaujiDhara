@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 
 import { getUserMessage } from '@/core/errors';
 import { savedLang, translate } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { Button } from './Button';
 
@@ -17,6 +17,7 @@ type ErrorFallbackProps = {
  * Expo Router passes `error` and `retry` (see src/app/_layout.tsx).
  */
 export function ErrorFallback({ error, retry }: ErrorFallbackProps) {
+  const colors = useThemeColors();
   // May render outside <I18nProvider> (it replaces a crashed layout), so read the saved
   // language directly instead of using the hook.
   const lang = savedLang();

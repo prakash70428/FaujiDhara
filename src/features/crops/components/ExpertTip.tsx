@@ -2,10 +2,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Text, View } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 /** Field advice card + an honest note that numbers are typical, not exact. */
 export function ExpertTip({ tip }: { tip: string }) {
+  const colors = useThemeColors();
   const { t } = useI18n();
   return (
     <View className="gap-3">

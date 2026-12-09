@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { ROLE_INFO, type SelfRole } from '../domain/types';
 
@@ -23,6 +23,7 @@ type RolePickerProps = {
 
 /** Two big cards instead of a dropdown: easy to tap, and the subtitle explains each role. */
 export function RolePicker({ value, onChange, error, disabled }: RolePickerProps) {
+  const colors = useThemeColors();
   return (
     <View className="gap-2" accessibilityRole="radiogroup">
       <Text className="text-sm font-medium text-ink">Aap kaun hain?</Text>

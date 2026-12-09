@@ -2,7 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
+import { cn } from '@/shared/lib/cn';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { plantNames } from '../data/labels';
 
@@ -17,6 +18,7 @@ type CompanionListProps = {
 
 /** "Saathi paudhe" (grow together) or "Inse door rakhein" (keep apart), each with the reason. */
 export function CompanionList({ title, tone, links, onOpen }: CompanionListProps) {
+  const colors = useThemeColors();
   const { lang } = useI18n();
   if (links.length === 0) return null;
   const good = tone === 'good';
@@ -38,8 +40,10 @@ export function CompanionList({ title, tone, links, onOpen }: CompanionListProps
             key={plant.id}
             accessibilityRole="button"
             onPress={() => onOpen(plant.id)}
-            className="flex-row items-center gap-3 rounded-xl border bg-surface p-3 active:bg-primary-50"
-            style={{ borderColor: good ? '#C8E6C9' : '#FFCDD2' }}
+            className={cn(
+              'flex-row items-center gap-3 rounded-xl border bg-surface p-3 active:bg-primary-50',
+              good ? 'border-success/40' : 'border-danger/40',
+            )}
           >
             <View className="h-9 w-9 rounded-full" style={{ backgroundColor: plant.color }} />
             <View className="flex-1">
