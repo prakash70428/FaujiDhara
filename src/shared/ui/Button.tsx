@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, Text, type PressableProps } from 'react-native';
 
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type ButtonSize = 'md' | 'lg';
@@ -16,7 +16,7 @@ export type ButtonProps = Omit<PressableProps, 'children'> & {
 
 // Every variant's style lives in one map, so screens never hand-write button colors.
 const containerByVariant: Record<ButtonVariant, string> = {
-  primary: 'bg-primary-600 active:bg-primary-700',
+  primary: 'bg-primary-600 active:opacity-90',
   secondary: 'bg-wheat-100 border border-wheat-400 active:bg-wheat-400',
   ghost: 'bg-transparent active:bg-primary-50',
   danger: 'bg-danger active:opacity-80',
@@ -44,6 +44,7 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
+  const colors = useThemeColors();
   const isDisabled = disabled || loading;
   const spinnerColor = variant === 'primary' || variant === 'danger' ? '#fff' : colors.primary[600];
 

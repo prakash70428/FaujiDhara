@@ -6,8 +6,8 @@ import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
 import { useI18n } from '@/core/i18n';
-import { colors } from '@/shared/theme/colors';
-import { LanguagePill } from '@/shared/ui';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
+import { HeaderActions } from '@/shared/ui';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -28,16 +28,20 @@ function tabIcon(name: IconName) {
  * (src/core/config/features.ts) is switched on.
  */
 export default function TabsLayout() {
+  const colors = useThemeColors();
   const { t } = useI18n();
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary[600],
+        // primary-700 is dark green in light theme and light green in dark: readable in both.
+        tabBarActiveTintColor: colors.primary[700],
         tabBarInactiveTintColor: colors.ink.muted,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
         headerStyle: { backgroundColor: colors.primary[600] },
         headerTintColor: '#fff',
         headerTitleStyle: { fontWeight: '700' },
+        // Theme + language switches on every tab, not only Crop Calendar.
+        headerRight: HeaderActions,
       }}
     >
       <Tabs.Screen name="feed" options={{ title: t('tab.feed'), tabBarIcon: tabIcon('people') }} />
@@ -48,8 +52,6 @@ export default function TabsLayout() {
           title: t('title.fasal'),
           tabBarLabel: t('tab.fasal'),
           tabBarIcon: tabIcon('calendar'),
-          // Quick language switch right where people read crop info.
-          headerRight: LanguagePill,
         }}
       />
       <Tabs.Screen

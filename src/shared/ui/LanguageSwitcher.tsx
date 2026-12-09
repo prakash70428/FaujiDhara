@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { LANG_LABEL, LANGS, useI18n } from '@/core/i18n';
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 /**
  * Compact `EN | हिं | Hing` toggle for a green header bar.
@@ -44,6 +44,7 @@ export function LanguagePill() {
 
 /** Full-width language list for the Profile / settings screen. */
 export function LanguagePicker() {
+  const colors = useThemeColors();
   const { lang, setLang, t } = useI18n();
   return (
     <View className="gap-3">

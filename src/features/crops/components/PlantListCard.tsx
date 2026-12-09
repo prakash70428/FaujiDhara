@@ -1,6 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
+import { useI18n } from '@/core/i18n';
+
+import { plantNames } from '../data/labels';
 import { formatFeet } from '../domain/format';
 import type { Plant } from '../domain/types';
 
@@ -13,10 +16,12 @@ type PlantListCardProps = { plant: Plant; sowNow: boolean; onPress: () => void }
  * 15 live 3D canvases in one list would overheat a budget phone.
  */
 export function PlantListCard({ plant, sowNow, onPress }: PlantListCardProps) {
+  const { t, lang } = useI18n();
+  const names = plantNames(plant, lang);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${plant.nameHi}, ${plant.name}`}
+      accessibilityLabel={`${names.primary}, ${names.secondary}`}
       onPress={onPress}
       className="flex-1 gap-2 rounded-2xl border border-border bg-surface p-3 active:bg-primary-50"
     >
@@ -31,17 +36,17 @@ export function PlantListCard({ plant, sowNow, onPress }: PlantListCardProps) {
         </View>
         {sowNow ? (
           <Text className="rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold text-white">
-            Abhi boyein
+            {t('plantCard.sowNow')}
           </Text>
         ) : null}
       </View>
 
       <View>
         <Text numberOfLines={1} className="text-base font-bold text-ink">
-          {plant.nameHi}
+          {names.primary}
         </Text>
         <Text numberOfLines={1} className="text-xs text-ink-muted">
-          {plant.name}
+          {names.secondary}
         </Text>
       </View>
 
@@ -52,7 +57,9 @@ export function PlantListCard({ plant, sowNow, onPress }: PlantListCardProps) {
         </View>
         <View className="flex-row items-center gap-1">
           <Ionicons name="arrow-down" size={12} color="#1E88E5" />
-          <Text className="text-xs text-ink">{formatFeet(plant.roots.depth)} jad</Text>
+          <Text className="text-xs text-ink">
+            {t('plantCard.root', { value: formatFeet(plant.roots.depth) })}
+          </Text>
         </View>
       </View>
     </Pressable>

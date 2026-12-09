@@ -1,7 +1,7 @@
 import { Text, TextInput, View, type TextInputProps } from 'react-native';
 
 import { cn } from '@/shared/lib/cn';
-import { colors } from '@/shared/theme/colors';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 type PhoneInputProps = Omit<TextInputProps, 'value' | 'onChangeText'> & {
   value: string;
@@ -14,6 +14,7 @@ type PhoneInputProps = Omit<TextInputProps, 'value' | 'onChangeText'> & {
  * user cannot type letters or spaces, and the number pad opens on phones.
  */
 export function PhoneInput({ value, onChangeText, error, ...rest }: PhoneInputProps) {
+  const colors = useThemeColors();
   return (
     <View className="gap-1.5">
       <Text className="text-sm font-medium text-ink">Mobile number</Text>

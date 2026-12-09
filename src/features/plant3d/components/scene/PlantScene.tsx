@@ -11,6 +11,8 @@ import { ScaleFigure } from './ScaleFigure';
 import { SoilBlock } from './SoilBlock';
 
 export type PlantSceneProps = {
+  /** Background color, from the app theme. */
+  sky: string;
   plant: Plant;
   seed: number;
   /** Size at the selected growth stage (what we draw). */
@@ -22,15 +24,13 @@ export type PlantSceneProps = {
   controller: OrbitController;
 };
 
-const SKY = '#EEF3E6';
-
 /** Everything inside the 3D canvas: lights, soil, plant, roots, measurements, camera. */
 export function PlantScene(p: PlantSceneProps) {
   const humanX = -(Math.max(p.size.spread, p.size.rootSpread) / 2 + 2.2);
 
   return (
     <>
-      <color attach="background" args={[SKY]} />
+      <color attach="background" args={[p.sky]} />
       <hemisphereLight args={['#F4FAFF', '#6B4A2F', 1.1]} />
       <directionalLight position={[8, 14, 10]} intensity={1.6} />
       <directionalLight position={[-10, 6, -6]} intensity={0.35} />

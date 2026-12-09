@@ -7,6 +7,7 @@
  */
 import { ALL_PLANTS, PLANTS_BY_ID } from '../src/features/crops/data/plants';
 import { STATES } from '../src/features/crops/data/states';
+import { PLANT_NAME_HI } from '../src/features/crops/data/plantNamesHi';
 import { STATE_TEXT } from '../src/features/crops/data/statesText';
 import type { PlantCategory } from '../src/features/crops/domain/types';
 
@@ -79,6 +80,17 @@ for (const s of STATES) {
 }
 for (const id of Object.keys(STATE_TEXT)) {
   if (!stateIds.has(id)) errors.push(`statesText.ts: "${id}" is not a known state id`);
+}
+
+// 5. Every plant has a Hindi (Devanagari) name, and no name belongs to an unknown plant.
+const DEVANAGARI = /[ऀ-ॿ]/;
+for (const p of ALL_PLANTS) {
+  const hi = PLANT_NAME_HI[p.id];
+  if (!hi) errors.push(`${p.id}: missing Hindi name in plantNamesHi.ts`);
+  else if (!DEVANAGARI.test(hi)) errors.push(`${p.id}: Hindi name "${hi}" is not in Devanagari`);
+}
+for (const id of Object.keys(PLANT_NAME_HI)) {
+  if (!PLANTS_BY_ID.has(id)) errors.push(`plantNamesHi.ts: "${id}" is not a known plant id`);
 }
 
 const counts = CATEGORIES.map((c) => `${c}: ${ALL_PLANTS.filter((p) => p.category === c).length}`);

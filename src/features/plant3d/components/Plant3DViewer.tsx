@@ -5,7 +5,8 @@ import { useMemo, useState } from 'react';
 import { Pressable, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 
 import type { Plant } from '@/features/crops/domain/types';
-import { colors } from '@/shared/theme/colors';
+import { useI18n } from '@/core/i18n';
+import { useThemeColors } from '@/shared/theme/ThemeProvider';
 
 import { OrbitController } from '../domain/orbit';
 import { seedFromString } from '../domain/random';
@@ -54,6 +55,8 @@ export function Plant3DViewer({
   showDimensions,
   height: fixedHeight,
 }: Plant3DViewerProps) {
+  const { sky } = useThemeColors();
+  const { t } = useI18n();
   const { height: windowHeight } = useWindowDimensions();
   const [width, setWidth] = useState(0);
   const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
@@ -83,7 +86,7 @@ export function Plant3DViewer({
     <View
       onLayout={onLayout}
       style={{ height }}
-      className="w-full overflow-hidden rounded-2xl bg-[#EEF3E6]"
+      className="w-full overflow-hidden rounded-2xl bg-sky"
     >
       <View className="flex-1" {...panHandlers}>
         {/* Wait for the first measure, so the camera is framed for the real screen shape. */}
@@ -95,6 +98,7 @@ export function Plant3DViewer({
             gl={gl}
           >
             <PlantScene
+              sky={sky}
               plant={plant}
               seed={seed}
               size={size}
@@ -109,9 +113,13 @@ export function Plant3DViewer({
       </View>
 
       <View className="absolute right-2 top-2 gap-2">
-        <RoundButton icon="add" label="Zoom in" onPress={() => controller.zoomBy(0.8)} />
-        <RoundButton icon="remove" label="Zoom out" onPress={() => controller.zoomBy(1.25)} />
-        <RoundButton icon="refresh" label="View reset karein" onPress={() => controller.reset()} />
+        <RoundButton icon="add" label={t('d3.zoomIn')} onPress={() => controller.zoomBy(0.8)} />
+        <RoundButton
+          icon="remove"
+          label={t('d3.zoomOut')}
+          onPress={() => controller.zoomBy(1.25)}
+        />
+        <RoundButton icon="refresh" label={t('d3.reset')} onPress={() => controller.reset()} />
       </View>
     </View>
   );
@@ -126,12 +134,13 @@ function RoundButton({
   label: string;
   onPress: () => void;
 }) {
+  const colors = useThemeColors();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className="h-10 w-10 items-center justify-center rounded-full bg-white/90 active:bg-primary-50"
+      className="h-10 w-10 items-center justify-center rounded-full bg-surface/90 active:bg-primary-50"
     >
       <Ionicons name={icon} size={20} color={colors.primary[700]} />
     </Pressable>

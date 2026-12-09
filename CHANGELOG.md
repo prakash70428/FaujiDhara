@@ -14,6 +14,17 @@ production build; only `version` in `app.json` is changed by hand.
 
 ### Added
 
+- Dark theme. Choose System, Light or Dark in Profile, or tap the sun/moon in any header;
+  the choice is saved on the phone. The 3D scene follows the theme too
+- The language switch and theme toggle are now in the header of every tab (Feed, Farm,
+  Crops, Profile), not only the Crop Calendar
+
+- State and plant pages, the 3D card, About, error and not-found screens are now in all three
+  languages. All 183 plants have a Hindi (Devanagari) name; months show in full in Hindi.
+  Plant care details (harvest, soil, tips, companion reasons) are still Hinglish only
+
+### Added
+
 - Three app languages: Hinglish (default), English and Hindi (Devanagari). Switch from the
   `Hing | EN | हिं` pill on the Crop Calendar or the language card in Profile; the choice is
   saved on the phone. Tabs, Crop Calendar, all 36 states/UTs (name, region, tagline),

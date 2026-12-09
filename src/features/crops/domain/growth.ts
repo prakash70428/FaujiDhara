@@ -2,11 +2,14 @@ import type { Plant, RangeFt } from './types';
 
 /**
  * Growth stages shown in the stage selector.
- * Perennials grow over years (1 / 3 / 5 saal / poora), seasonal crops over weeks.
+ * Perennials grow over years (1 / 3 / 5 years / mature), seasonal crops over weeks.
  */
 export type GrowthStage = {
   key: string;
-  label: string;
+  /** What the stage is; the UI turns it into text in the app language. */
+  kind: 'seedling' | 'vegetative' | 'flowering' | 'harvest' | 'years' | 'mature';
+  /** Age in years, for 'years' and 'mature' stages of perennials. */
+  years?: number;
   /** 0..1 share of mature size above the ground. */
   aboveFactor: number;
   /** 0..1 share of mature root size. Roots run ahead of the shoot early in life. */
@@ -14,10 +17,10 @@ export type GrowthStage = {
 };
 
 const SEASONAL_STAGES: readonly GrowthStage[] = [
-  { key: 'seedling', label: 'Paudh', aboveFactor: 0.18, rootFactor: 0.3 },
-  { key: 'vegetative', label: 'Badhvar', aboveFactor: 0.55, rootFactor: 0.7 },
-  { key: 'flowering', label: 'Phool', aboveFactor: 0.85, rootFactor: 0.92 },
-  { key: 'harvest', label: 'Fasal taiyar', aboveFactor: 1, rootFactor: 1 },
+  { key: 'seedling', kind: 'seedling', aboveFactor: 0.18, rootFactor: 0.3 },
+  { key: 'vegetative', kind: 'vegetative', aboveFactor: 0.55, rootFactor: 0.7 },
+  { key: 'flowering', kind: 'flowering', aboveFactor: 0.85, rootFactor: 0.92 },
+  { key: 'harvest', kind: 'harvest', aboveFactor: 1, rootFactor: 1 },
 ];
 
 const MIN_FACTOR = 0.12;
@@ -38,7 +41,8 @@ export function stagesFor(plant: Plant): readonly GrowthStage[] {
       const f = perennialFactor(y, ytm);
       return {
         key: `y${y}`,
-        label: `${y} saal`,
+        kind: 'years' as const,
+        years: y,
         aboveFactor: f,
         rootFactor: Math.min(1, f * 1.15),
       };
@@ -46,7 +50,7 @@ export function stagesFor(plant: Plant): readonly GrowthStage[] {
 
   return [
     ...yearStages,
-    { key: 'mature', label: `Poora (${ytm}+ saal)`, aboveFactor: 1, rootFactor: 1 },
+    { key: 'mature', kind: 'mature', years: ytm, aboveFactor: 1, rootFactor: 1 },
   ];
 }
 

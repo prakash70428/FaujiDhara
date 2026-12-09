@@ -10,7 +10,7 @@ import { getUserMessage } from '@/core/errors';
 import { I18nProvider } from '@/core/i18n';
 import { AuthStatusScreen } from '@/features/auth/components/AuthShell';
 import { AuthProvider, useAuth } from '@/features/auth/hooks/AuthProvider';
-import { colors } from '@/shared/theme/colors';
+import { ThemeProvider, useThemeColors } from '@/shared/theme/ThemeProvider';
 import { Button, ErrorFallback } from '@/shared/ui';
 
 // Keep the splash screen up until we know whether the user is logged in,
@@ -24,12 +24,15 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 
 export default function RootLayout() {
   return (
-    <I18nProvider>
-      <AuthProvider>
-        <StatusBar style="light" />
-        <RootNavigator />
-      </AuthProvider>
-    </I18nProvider>
+    <ThemeProvider>
+      <I18nProvider>
+        <AuthProvider>
+          {/* Header is green in both themes, so status bar icons stay light. */}
+          <StatusBar style="light" />
+          <RootNavigator />
+        </AuthProvider>
+      </I18nProvider>
+    </ThemeProvider>
   );
 }
 
@@ -42,6 +45,7 @@ export default function RootLayout() {
  * user never lands back on the login screen.
  */
 function RootNavigator() {
+  const colors = useThemeColors();
   const auth = useAuth();
   const status = FEATURES.auth ? auth.status : 'guest';
   const { error, retry } = auth;
